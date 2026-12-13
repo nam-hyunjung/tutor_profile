@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>강사 프로필</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+  :root{ --accent:#F26B2A; --ink:#1D2340; --muted:#5A5F73; --bg:#FBFAF7; --card:#FFFFFF; --line:#ECE7DD; --soft:#FFF4EA; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:'Pretendard','Noto Sans KR',sans-serif;font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;}
+  a{color:inherit;}
+  button,input,select,textarea{font:inherit;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav .wrap{display:flex;align-items:center;gap:6px;height:58px;overflow-x:auto;scrollbar-width:none;}
+  .nav .wrap::-webkit-scrollbar{display:none;}
+  .nav .brand{font-weight:900;margin-right:auto;white-space:nowrap;padding-right:12px;}
+  .nav a.lk{flex:none;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--muted);padding:7px 12px;border-radius:999px;}
+  .nav a.lk:hover{background:var(--soft);color:var(--ink);}
+  .nav a.lk.att{background:var(--accent);color:#fff;}
+
+  /* hero */
+  .hero{padding:56px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;}
+  .avatar{width:148px;height:148px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:76px;overflow:hidden;box-shadow:0 10px 30px rgba(29,35,64,.10);border:4px solid #fff;}
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+  .hero .role{font-size:14px;font-weight:900;color:var(--accent);letter-spacing:.04em;}
+  .hero h1{font-size:clamp(30px,6vw,44px);line-height:1.2;font-weight:900;margin:4px 0 10px;}
+  .hero p.tag{font-size:18px;color:var(--muted);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .chip{font-size:13.5px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;text-decoration:none;font-weight:900;font-size:15.5px;border-radius:999px;padding:0 20px;min-height:46px;}
+  .btn.main{background:var(--accent);color:#fff;}
+  .btn.sub{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+  .btn:disabled{opacity:.45;cursor:default;}
+
+  /* sections */
+  section.blk{padding:34px 0;scroll-margin-top:70px;}
+  .blk h2{font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .blk h2 small{font-size:14px;color:var(--muted);font-weight:500;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+  .career{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .career li{display:flex;gap:12px;align-items:flex-start;}
+  .career li b{flex:none;min-width:78px;color:var(--accent);font-weight:900;}
+  .field{display:flex;gap:12px;align-items:flex-start;}
+  .field .ic{font-size:30px;line-height:1.2;}
+  .field h3{font-size:17px;font-weight:900;}
+  .field p{font-size:15px;color:var(--muted);}
+  .empty{font-size:14.5px;color:var(--muted);background:var(--soft);border-radius:14px;padding:14px 16px;}
+
+  /* video */
+  .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+  .vid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  .vid .frame{position:relative;aspect-ratio:16/9;background:#111;}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .vid p{font-size:15px;font-weight:700;padding:12px 16px;}
+
+  /* music */
+  .player{display:flex;flex-direction:column;gap:14px;}
+  .now{display:flex;align-items:center;gap:14px;}
+  .play{width:54px;height:54px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;flex:none;}
+  .now .t{font-weight:900;font-size:17px;}
+  .now .s{font-size:14px;color:var(--muted);}
+  .bar{height:10px;background:var(--soft);border-radius:999px;cursor:pointer;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);}
+  .tracks{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .tracks button{width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;}
+  .tracks button.on{background:var(--soft);border-color:var(--accent);}
+
+  /* flipbook */
+  .fb{width:100%;height:72vh;min-height:420px;max-height:760px;border:1px solid var(--line);border-radius:18px;background:#fff;}
+  .fb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--muted);flex-wrap:wrap;}
+
+  /* attendance */
+  .att-card{display:flex;flex-direction:column;gap:16px;}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
+  .f{display:flex;flex-direction:column;gap:5px;}
+  .f label{font-size:14px;font-weight:900;}
+  .f input,.f select{border:1px solid var(--line);border-radius:12px;padding:0 13px;min-height:46px;font-size:16px;background:#fff;}
+  .sig-wrap{display:flex;flex-direction:column;gap:6px;}
+  .sig-head{display:flex;justify-content:space-between;align-items:center;}
+  .sig-head label{font-size:14px;font-weight:900;}
+  .sig-head button{background:none;border:none;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;padding:6px 8px;}
+  canvas.sig{width:100%;height:176px;background:#fff;border:2px dashed #CFC8BA;border-radius:16px;touch-action:none;cursor:crosshair;display:block;}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);cursor:pointer;}
+  .agree input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--accent);}
+  .att-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .att-msg{font-size:14.5px;font-weight:700;}
+  .att-msg.err{color:#C0392B;}
+  .att-msg.ok{color:#1F8A55;}
+  .done{display:none;text-align:center;padding:24px 12px;}
+  .done .big{font-size:52px;}
+  .done h3{font-size:22px;font-weight:900;margin:6px 0;}
+  .practice{font-size:14px;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px 14px;}
+
+  /* QR overlay */
+  #qr-ov.on{display:flex !important;}
+  @media (max-width:600px){
+    .hero{grid-template-columns:1fr;text-align:center;padding:34px 0 26px;}
+    .avatar{margin:0 auto;width:128px;height:128px;font-size:64px;}
+    .chips,.cta{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"></nav>
+<main class="wrap" id="app"></main>
+<footer class="wrap" id="foot" style="padding:32px 18px 56px;text-align:center;color:var(--muted);font-size:13.5px;"></footer>
+
+<div id="qr-ov" style="position:fixed;inset:0;z-index:50;background:rgba(18,22,42,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;">
+  <h3 id="qr-title" style="color:#fff;font-size:20px;font-weight:900;"></h3>
+  <div id="qr-box" style="background:#fff;padding:18px;border-radius:18px;"></div>
+  <p id="qr-sub" style="color:#E2E8F0;font-size:14.5px;text-align:center;"></p>
+  <button id="qr-close" class="btn sub" type="button" style="background:#fff;color:#1D2340;">닫기</button>
+</div>
+
+<script>
+const PROFILE = {
+  name: "남현정",
+  role: "AI융합 디지털 튜터",
+  color: "#6B46C1",
+  emoji: "👩‍🏫",
+  photo: "hyunjung.png",
+  tagline: "AI와 디지털을 배우면, 구경만 하던 시청자에서 내 이야기를 세상에 발행하는 주인공이 됩니다",
+  tags: ["AI디지털문해", "AI포토자서전", "유튜브제작"],
+  career: [
+    { year: "2026", text: "세종신중년센터 소상공인 디지털서포터즈 강사" },
+    { year: "2026", text: "세종시청자미디어센터 쉽게 배우는 유튜브 강사" },
+    { year: "2025", text: "충남대 평생교육원 AI활용 숏폼과정 1기 수료" },
+    { year: "2025", text: "충남대 평생교육원 AI활용 시니어디지털 강사양성과정 2기 수료" }
+  ],
+  fields: [
+    { icon: "💡", title: "디지털 문해·AI 활용", desc: "스마트폰·생성형 AI를 일상과 소상공인 홍보에 바로 쓰는 실전 교육" },
+    { icon: "📖", title: "AI 포토자서전 제작", desc: "소중한 인생 기록과 사진을 AI로 정리해 한 권의 자서전으로 완성" },
+    { icon: "🎬", title: "쉽게 배우는 유튜브 제작", desc: "기획·촬영·편집부터 채널 운영까지 눈높이에 맞춘 왕초보 유튜브" }
+  ],
+  videos: [
+    { title: "남현정 AI튜터 유튜브 포트폴리오", youtube: "https://www.youtube.com/watch?v=pMYjG_gi0Vc" },
+    { title: "AI 디지털 실습교육 영상", youtube: "https://www.youtube.com/watch?v=Ib5M2I5F-sE" }
+  ],
+  music: [],
+  book: { title: "강의 안내서", pdf: "" },
+  attendance: {
+    url: "https://script.google.com/macros/s/AKfycbxtj6Z3zLanJZMiq3ogcNSP-oLCWXjIDfRRPa8dUzDO6v-R6q-DVjJOJxPSU51BeRXx/exec",
+    sessions: [
+      "1회차 12/14",
+      "2회차 12/16",
+      "3회차 12/18"
+    ],
+    askOrg: true,
+    useCode: true
+  },
+  contact: "추가상담 및 출강문의 : bonanzannk@gmail.com"
+};
+
+function extras() {
+  const cheers = [
+    "오늘도 한 걸음 더 성장하신 수강생님을 진심으로 응원합니다! 🌟",
+    "배움에는 나이가 없습니다. 오늘의 도전이 내일의 즐거움이 됩니다! 👏",
+    "출석 완료! 오늘 수업에서도 나만의 멋진 작품을 함께 만들어 보아요! ✨",
+    "천천히, 하지만 꾸준히! 디지털 세상과 더 가까워지신 걸 환영합니다! 😊",
+    "오늘 배운 내용이 일상에 작은 기쁨과 편리함이 되길 바랍니다! 💡",
+    "열정 가득한 출석 도장 꾹! 오늘도 즐겁고 알찬 시간 함께해요! 💜",
+    "작은 시작이 큰 변화를 만듭니다. 오늘도 최고예요! 👍",
+    "새로운 기술에 도전하시는 용기가 정말 멋집니다! 파이팅! 🔥",
+    "수강생님의 빛나는 배움의 여정을 남현정 AI튜터가 함께합니다! 🌷",
+    "출석 체크 완료! 궁금한 점은 언제든 편하게 질문해 주세요! 🙋‍♀️"
+  ];
+
+  // 상단 내비게이션 메뉴 구성
+  const navEl = document.getElementById("nav");
+  if (navEl) {
+    navEl.innerHTML = `<div class="wrap">
+      <a class="brand" href="#hero-top" style="text-decoration:none;">남현정 AI튜터 프로필</a>
+      <div class="nav-links">
+        <a class="lk" href="#about">강의분야</a>
+        <a class="lk" href="#career-sec">경력·활동</a>
+        <a class="lk" href="#video">포트폴리오</a>
+        <a class="lk" href="#inquiry">협업문의</a>
+        <a class="lk att" href="#attend">출석체크</a>
+      </div>
+    </div>`;
+  }
+
+  const heroEl = document.querySelector("header.hero");
+  if (heroEl) {
+    heroEl.id = "hero-top";
+    heroEl.style.scrollMarginTop = "72px";
+  }
+
+  // 0-1. 출석 칸 위에 오전 10시 수업 안내 문구와 실시간 현재 시각 크게 표시
+  const attForm = document.getElementById("att-form");
+  if (attForm) {
+    const noticeBox = document.createElement("div");
+    noticeBox.style.cssText = "background:#F7F4FF;border:1.5px solid #E2D9FA;border-radius:16px;padding:16px 18px;margin-bottom:18px;text-align:center;";
+    noticeBox.innerHTML = `
+      <div style="font-size:15.5px;font-weight:900;color:#4A2C96;margin-bottom:6px;">⏰ 오전 10:00 수업 시작 · 출석은 30분 전(09:30)부터 끝날 때까지 받아요</div>
+      <div id="live-clock" style="font-size:clamp(24px,5vw,32px);font-weight:900;color:#1D2340;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;"></div>
+    `;
+    attForm.insertBefore(noticeBox, attForm.firstChild);
+
+    const clockEl = document.getElementById("live-clock");
+    const days = ["일", "월", "화", "수", "목", "금", "토"];
+    const tick = () => {
+      const d = new Date();
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      const w = days[d.getDay()];
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const ss = String(d.getSeconds()).padStart(2, "0");
+      if (clockEl) clockEl.textContent = `${m}월 ${day}일 (${w}) ${hh}:${mm}:${ss}`;
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // 0-2. 출석 완료 화면에 무작위 응원 문구 10개 중 하나 표시
+  const attDone = document.getElementById("att-done");
+  const doneSub = document.getElementById("done-sub");
+  if (attDone && doneSub) {
+    const cheerEl = document.createElement("div");
+    cheerEl.style.cssText = "margin:16px auto 4px;max-width:440px;padding:12px 16px;border-radius:14px;background:#F3EDFF;border:1.5px solid #E2D9FA;color:#4A2C96;font-size:15.5px;font-weight:900;line-height:1.5;";
+    doneSub.insertAdjacentElement("afterend", cheerEl);
+
+    const pickCheer = () => {
+      cheerEl.textContent = cheers[Math.floor(Math.random() * cheers.length)];
+    };
+    pickCheer();
+
+    const obs = new MutationObserver(() => {
+      if (attDone.style.display === "block") pickCheer();
+    });
+    obs.observe(attDone, { attributes: true, attributeFilter: ["style"] });
+  }
+
+  // 1. 커스텀 스타일 주입
+  const st = document.createElement("style");
+  st.textContent = `
+    .nav .wrap {
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav .brand {
+      margin-right: 0;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .nav-links a.lk {
+      padding: 7px 14px;
+      white-space: nowrap;
+    }
+    .nav-links a.lk.att {
+      margin-left: 4px;
+      padding: 8px 18px;
+    }
+    .hero {
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      padding: 52px 0 44px;
+    }
+    .hero .cta {
+      margin-top: 60px;
+    }
+    .hero > div:not(.avatar) {
+      order: 1;
+    }
+    .hero .avatar {
+      order: 2;
+      position: relative;
+      width: 280px;
+      height: 320px;
+      border-radius: 32px;
+      background: linear-gradient(145deg, #F3EDFF, #E4D8FF);
+      border: 2px solid #D7C6FB;
+      box-shadow: 0 18px 42px rgba(107, 70, 193, 0.16);
+      font-size: 92px;
+    }
+    .hero .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .hero .avatar:hover img {
+      transform: scale(1.03);
+    }
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(29, 35, 64, 0.90) 0%, rgba(29, 35, 64, 0.45) 45%, transparent 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 14px;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .hero .avatar:hover .avatar-overlay,
+    .hero .avatar:focus-within .avatar-overlay {
+      opacity: 1;
+    }
+    .avatar-overlay .ov-name {
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+    .avatar-overlay .ov-badge {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+        padding: 36px 0 28px;
+      }
+      .hero > div:not(.avatar) {
+        order: 2;
+      }
+      .hero .avatar {
+        order: 1;
+        margin: 0 auto;
+        width: 220px;
+        height: 250px;
+        border-radius: 26px;
+      }
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 760px) {
+      .fields-grid { grid-template-columns: 1fr; }
+    }
+    .field-card {
+      background: var(--card);
+      color: var(--ink);
+      border: 1.5px solid #E5DDFB;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(91, 52, 181, 0.08);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .field-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(91, 52, 181, 0.14);
+    }
+    .field-illus {
+      width: 100%;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F5F0FF 0%, #EAE0FF 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+    }
+    .field-illus svg {
+      width: 100%;
+      height: 100%;
+      max-width: 210px;
+    }
+    .field-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .field-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--accent);
+      background: var(--soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .field-body h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .field-body p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* 경력 및 활동 테이블 */
+    .career-table-wrap {
+      overflow-x: auto;
+    }
+    .career-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15.5px;
+    }
+    .career-table th {
+      background: #F4F0FF;
+      color: #4A2C96;
+      font-weight: 900;
+      padding: 13px 16px;
+      border-bottom: 2px solid #D9CEFA;
+      font-size: 14.5px;
+      white-space: nowrap;
+    }
+    .career-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .career-table tr:last-child td {
+      border-bottom: none;
+    }
+    .career-table tr:hover td {
+      background: #FAF8FF;
+    }
+    .career-table td.col-field {
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .career-table td.col-period {
+      font-weight: 700;
+      color: #5B34B5;
+      white-space: nowrap;
+    }
+    .career-table td.col-status {
+      white-space: nowrap;
+    }
+    .st-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .st-done {
+      background: #EAE6F8;
+      color: #4A2C96;
+    }
+    .st-plan {
+      background: #FFF2E6;
+      color: #D95B16;
+    }
+
+    /* 강의 현장 스케치 + 수강생 후기 영역 */
+    .sketch-wrap {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed #D9CEFA;
+    }
+    .sketch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sketch-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #4A2C96;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sketch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .sketch-card {
+      background: #FAF8FF;
+      border: 1.5px solid #E5DDFB;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .sketch-card:hover {
+      transform: translateY(-2px);
+      border-color: #6B46C1;
+      box-shadow: 0 12px 26px rgba(91, 52, 181, 0.14);
+    }
+    .sketch-thumb {
+      position: relative;
+      flex: 0 0 40%;
+      width: 40%;
+      min-height: 210px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F3EDFF, #E6DCFF);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sketch-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .sketch-card:hover .sketch-thumb img {
+      transform: scale(1.03);
+    }
+    .sketch-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: #5B34B5;
+      font-size: 13.5px;
+      font-weight: 700;
+      gap: 6px;
+    }
+    .sketch-zoom-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(29, 35, 64, 0.78);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .sketch-cap {
+      flex: 1;
+      padding: 2px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sketch-cap strong {
+      font-size: 18px;
+      font-weight: 900;
+      color: #1D2340;
+    }
+    .sketch-cap > span {
+      font-size: 14.5px;
+      color: #5A5F73;
+      line-height: 1.55;
+    }
+    .review-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFF9E6;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .review-quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .review-bubble {
+      background: #FFFFFF;
+      border: 1px solid #E5DDFB;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: #2D3748;
+      line-height: 1.48;
+    }
+    .review-bubble b {
+      color: #5B34B5;
+      font-weight: 900;
+      margin-right: 4px;
+    }
+    @media (max-width: 720px) {
+      .sketch-card {
+        flex-direction: column;
+      }
+      .sketch-thumb {
+        flex: none;
+        width: 100%;
+        min-height: 190px;
+      }
+    }
+
+    /* 사진 확대 라이트박스 (사이트 내 오버레이) */
+    #photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(18, 22, 42, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+    }
+    #photo-lightbox.on {
+      display: flex;
+    }
+    #photo-lightbox img {
+      max-width: 92vw;
+      max-height: 76vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+    #photo-lightbox p {
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* 로컬 쇼츠 3열 그리드 */
+    .shorts-section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.35);
+    }
+    .shorts-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .shorts-head h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .shorts-head span {
+      font-size: 13px;
+      color: #E2D9FA;
+    }
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .shorts-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+    }
+    .short-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(18, 22, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+    .short-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #141726;
+      overflow: hidden;
+    }
+    .short-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .short-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: #E2D9FA;
+      background: linear-gradient(145deg, #26213D, #382E63);
+      font-size: 13.5px;
+      gap: 8px;
+    }
+    .short-meta {
+      padding: 12px 14px 14px;
+      color: #1D2340;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .short-tag {
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #5B34B5;
+      background: #F3EDFF;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .short-meta strong {
+      font-size: 14.5px;
+      font-weight: 900;
+      line-height: 1.4;
+      color: #1D2340;
+    }
+
+    /* 하단 추가 섹션: 출강 의뢰 및 FAQ (이전 버전 복원) */
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .inq-item {
+      background: #FAF8FF;
+      border: 1.5px solid #E5DDFB;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .inq-item .inq-lbl {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #3B1E82;
+      letter-spacing: -0.02em;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #E5DDFB;
+    }
+    .inq-item .inq-lbl::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1.5px;
+      width: 44px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6B46C1, #9F7AEA);
+    }
+    .inq-item .inq-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1D2340;
+      line-height: 1.65;
+    }
+    .inq-form-box {
+      margin-top: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #E5DDFB;
+      border-radius: 18px;
+      padding: 24px 22px;
+    }
+    .inq-form-title {
+      position: relative;
+      font-size: 18px;
+      font-weight: 900;
+      color: #3B1E82;
+      letter-spacing: -0.02em;
+      padding-bottom: 13px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid #E5DDFB;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .inq-form-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1.5px;
+      width: 56px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6B46C1, #9F7AEA);
+    }
+    .inq-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .inq-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .inq-f {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .inq-f label {
+      font-size: 14px;
+      font-weight: 900;
+      color: #1D2340;
+    }
+    .inq-f label .req {
+      color: #6B46C1;
+      margin-left: 2px;
+    }
+    .inq-f input,
+    .inq-f select,
+    .inq-f textarea {
+      border: 1.5px solid #E2D9FA;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15.5px;
+      background: #FAF8FF;
+      color: #1D2340;
+      width: 100%;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .inq-f input:focus,
+    .inq-f select:focus,
+    .inq-f textarea:focus {
+      outline: none;
+      border-color: #6B46C1;
+      background: #FFFFFF;
+    }
+    .inq-f textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .inq-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .inq-form-msg {
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .inq-form-msg.ok { color: #1F8A55; }
+    .inq-form-msg.err { color: #C0392B; }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: #FFFFFF;
+      border: 1.5px solid #E5DDFB;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: 900;
+      font-size: 16px;
+      color: #1D2340;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item summary::after {
+      content: "＋";
+      font-size: 18px;
+      color: #6B46C1;
+      flex: none;
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after {
+      content: "－";
+    }
+    .faq-item .faq-ans {
+      padding: 0 20px 18px;
+      font-size: 15px;
+      color: #4A4F63;
+      line-height: 1.68;
+      border-top: 1px solid #F3EDFF;
+      padding-top: 12px;
+    }
+
+    /* 출석 체크 폼 상하 간격 및 여백 정돈 */
+    #attend .att-card {
+      padding: 28px 26px 32px;
+    }
+    #attend #att-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #attend #att-form > div:first-child {
+      margin-bottom: 2px !important;
+    }
+    #attend .sig-wrap {
+      gap: 10px;
+      margin-top: 2px;
+    }
+    #attend .agree {
+      margin-top: 6px;
+      padding: 14px 16px;
+      background: #FAF8FF;
+      border: 1px solid #E5DDFB;
+      border-radius: 14px;
+      align-items: center;
+      line-height: 1.55;
+    }
+    #attend .agree input {
+      margin-top: 0;
+    }
+    #attend .att-actions {
+      margin-top: 6px;
+      padding-top: 6px;
+      gap: 12px;
+    }
+  `;
+  document.head.appendChild(st);
+
+  // 1-1. 프로필 이미지 경로 자동 확인(대소문자/확장자) 및 호버 오버레이 추가
+  const avatarEl = document.querySelector(".hero .avatar");
+  if (avatarEl) {
+    const avatarImg = avatarEl.querySelector("img");
+    if (avatarImg) {
+      const candidates = ["hyunjung.PNG", "hyunjung.jpg", "hyunjung.JPG", "profile.jpg"];
+      let tryIdx = 0;
+      avatarImg.addEventListener("error", () => {
+        if (tryIdx < candidates.length) {
+          avatarImg.src = candidates[tryIdx++];
+        } else {
+          avatarImg.remove();
+          avatarEl.insertAdjacentText("afterbegin", PROFILE.emoji || "👩‍🏫");
+        }
+      });
+    }
+
+    const ov = document.createElement("div");
+    ov.className = "avatar-overlay";
+    ov.innerHTML = `
+      <span class="ov-name">남현정 AI튜터</span>
+      <span class="ov-badge">세종신중년센터 소상공인 서포터즈</span>
+      <span class="ov-badge">AI 디지털 문해력강사</span>
+    `;
+    avatarEl.appendChild(ov);
+  }
+
+  // 2. 메인 프로필 문의 안내 정리
+  const contactEl = document.querySelector(".hero > div:not(.avatar) > p.tag:last-child");
+  if (contactEl && PROFILE.contact && PROFILE.contact.includes("bonanzannk@gmail.com")) {
+    contactEl.style.lineHeight = "1.75";
+    contactEl.innerHTML = `📌 개설된 강의 관련 문의는 기관 담당자에게 문의주세요.<br>✉️ 추가상담 및 출강문의 : <a href="mailto:bonanzannk@gmail.com" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px;">bonanzannk@gmail.com</a>`;
+  }
+
+  // 3. 기존 #about 영역을 '강의 분야' + '경력·활동 (깔끔한 표 + 강의 현장 스케치 40% & 수강생 후기)'로 분리 구성
+  const aboutSec = document.getElementById("about");
+  if (aboutSec) {
+    const illuses = [
+      `<svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="68" y="14" width="84" height="112" rx="16" fill="#FFFFFF" stroke="#6B46C1" stroke-width="3"/>
+        <rect x="78" y="28" width="64" height="80" rx="8" fill="#F3EDFF"/>
+        <circle cx="110" cy="58" r="16" fill="#6B46C1"/>
+        <path d="M110 47V52M110 64V69M99 58H104M116 58H121" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="86" y="82" width="48" height="7" rx="3.5" fill="#9F7AEA"/>
+        <rect x="94" y="94" width="32" height="6" rx="3" fill="#CBD5E0"/>
+        <circle cx="44" cy="48" r="14" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.5"/>
+        <path d="M44 41V49M44 53H44.01" stroke="#B45309" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="158" y="64" width="36" height="28" rx="8" fill="#DDD6FE" stroke="#6B46C1" stroke-width="2"/>
+        <path d="M167 78H185M167 84H178" stroke="#6B46C1" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      `<svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="42" y="24" width="136" height="92" rx="12" fill="#FFFFFF" stroke="#6B46C1" stroke-width="3"/>
+        <line x1="110" y1="24" x2="110" y2="116" stroke="#D6BCFA" stroke-width="2.5"/>
+        <rect x="54" y="38" width="44" height="36" rx="6" fill="#E9D8FD"/>
+        <circle cx="68" cy="50" r="5" fill="#F59E0B"/>
+        <path d="M56 70L68 58L78 66L86 56L96 70H56Z" fill="#6B46C1"/>
+        <rect x="54" y="82" width="44" height="6" rx="3" fill="#B794F4"/>
+        <rect x="54" y="94" width="32" height="6" rx="3" fill="#CBD5E0"/>
+        <rect x="122" y="40" width="44" height="6" rx="3" fill="#6B46C1"/>
+        <rect x="122" y="54" width="40" height="6" rx="3" fill="#CBD5E0"/>
+        <rect x="122" y="68" width="44" height="6" rx="3" fill="#CBD5E0"/>
+        <rect x="122" y="82" width="34" height="6" rx="3" fill="#CBD5E0"/>
+        <path d="M174 18L177 25L184 28L177 31L174 38L171 31L164 28L171 25L174 18Z" fill="#F59E0B"/>
+      </svg>`,
+      `<svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="26" width="132" height="84" rx="14" fill="#FFFFFF" stroke="#6B46C1" stroke-width="3"/>
+        <rect x="54" y="36" width="112" height="64" rx="8" fill="#F3EDFF"/>
+        <circle cx="110" cy="68" r="20" fill="#E53E3E"/>
+        <path d="M105 59L120 68L105 77V59Z" fill="#FFFFFF"/>
+        <rect x="30" y="92" width="42" height="24" rx="6" fill="#6B46C1"/>
+        <circle cx="51" cy="104" r="6" fill="#FFFFFF"/>
+        <rect x="156" y="18" width="34" height="22" rx="7" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+        <path d="M165 29H181" stroke="#B45309" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`
+    ];
+
+    aboutSec.innerHTML = `
+      <h2>🎯 강의 분야 <small>눈높이에 맞춘 실전 커리큘럼</small></h2>
+      <div class="fields-grid">
+        ${PROFILE.fields.map((f, i) => `
+          <article class="field-card">
+            <div class="field-illus">${illuses[i] || ""}</div>
+            <div class="field-body">
+              <span class="field-badge">${esc(f.icon)} 핵심 과정 0${i + 1}</span>
+              <h3>${esc(f.title)}</h3>
+              <p>${esc(f.desc)}</p>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    // 경력·활동 표 + 강의 현장 스케치 & 수강생 후기 영역 생성
+    const careerSec = document.createElement("section");
+    careerSec.className = "blk";
+    careerSec.id = "career-sec";
+    careerSec.style.scrollMarginTop = "76px";
+
+    const scheduleRows = [
+      { field: "소상공인 디지털 지원", period: "2026.07.~", org: "세종시신중년센터", course: "소상공인 AI서포터즈", status: "활동 중", done: true },
+      { field: "AI 디지털 튜터 양성과정", period: "2026.12.", org: "전문 교육기관", course: "AI 디지털 튜터 과정 수료", status: "수료 완료", done: true },
+      { field: "자격 취득", period: "2026.12.", org: "자격 검정기관", course: "AI 디지털 문해력강사 2급 취득", status: "취득 완료", done: true },
+      { field: "디지털 문해 · AI 활용", period: "2027.01.", org: "OO센터", course: "스마트폰 쉽게 활용하기", status: "출강 예정", done: false },
+      { field: "AI 포토자서전 제작", period: "2027.01.~02.", org: "OOOO회관", course: "AI 포토자서전 만들기", status: "출강 예정", done: false },
+      { field: "쉽게 배우는 유튜브 제작", period: "2027.01.~12.", org: "OO문화센터", course: "쉽게 배우는 숏츠", status: "출강 예정", done: false },
+      { field: "디지털 문해 · AI 활용", period: "2027.03.~07.", org: "OO종합복지센터", course: "시니어 AI 문해력", status: "출강 예정", done: false }
+    ];
+
+    const sketchPhotos = [
+      {
+        src: "lecture1.jpg",
+        title: "유튜브 숏츠 제작 실습 강의 현장",
+        desc: "한 분 한 분 눈높이에 맞춘 1:1 밀착 실습으로 누구나 첫 영상을 완성합니다.",
+        reviews: [
+          { who: "60대 수강생", text: "“기계치라 걱정했는데 강사님이 옆에서 차근차근 알려주셔서 제 첫 유튜브 숏츠를 직접 올렸어요!”" },
+          { who: "50대 수강생", text: "“어려운 용어 대신 쉬운 말로 재미있게 설명해 주셔서 수업 시간이 금방 지나갔습니다. 만족도 최고예요!”" }
+        ]
+      }
+    ];
+
+    careerSec.innerHTML = `
+      <h2>📋 경력·활동 <small>2026 ~ 2027 주요 이력 및 출강 일정</small></h2>
+      <div class="card">
+        <div class="career-table-wrap">
+          <table class="career-table">
+            <thead>
+              <tr>
+                <th>강의 분야</th>
+                <th>기간</th>
+                <th>출강 기관</th>
+                <th>과정명</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${scheduleRows.map(r => `
+                <tr>
+                  <td class="col-field">${esc(r.field)}</td>
+                  <td class="col-period">${esc(r.period)}</td>
+                  <td>${esc(r.org)}</td>
+                  <td>${esc(r.course)}</td>
+                  <td class="col-status"><span class="st-pill ${r.done ? "st-done" : "st-plan"}">${esc(r.status)}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sketch-wrap">
+          <div class="sketch-head">
+            <div class="sketch-title">📸 강의 현장 스케치 & 수강생 후기</div>
+          </div>
+          <div class="sketch-grid">
+            ${sketchPhotos.map(p => `
+              <figure class="sketch-card" data-full="${esc(p.src)}" data-cap="${esc(p.title)}">
+                <div class="sketch-thumb">
+                  <img src="${esc(p.src)}" alt="${esc(p.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                  <div class="sketch-fallback">
+                    <span style="font-size:28px;">🖼️</span>
+                    <span>같은 폴더에 <b>${esc(p.src)}</b> 파일을 넣으면 표시됩니다</span>
+                  </div>
+                  <span class="sketch-zoom-badge">🔍 크게 보기</span>
+                </div>
+                <figcaption class="sketch-cap">
+                  <div class="review-header-row">
+                    <strong>${esc(p.title)}</strong>
+                    <span class="star-badge">⭐ 수강생 만족도 ★★★★★</span>
+                  </div>
+                  <span>${esc(p.desc)}</span>
+                  <div class="review-quotes">
+                    ${p.reviews.map(r => `
+                      <div class="review-bubble"><b>${esc(r.who)}</b>${esc(r.text)}</div>
+                    `).join("")}
+                  </div>
+                </figcaption>
+              </figure>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+    aboutSec.insertAdjacentElement("afterend", careerSec);
+
+    // 사진 클릭 시 사이트 내 오버레이 확대 보기(라이트박스) 연결
+    const lb = document.createElement("div");
+    lb.id = "photo-lightbox";
+    lb.innerHTML = `
+      <img id="lb-img" src="" alt="강의 현장 확대 사진">
+      <p id="lb-cap"></p>
+      <button type="button" id="lb-close" class="btn sub" style="background:#fff;color:#1D2340;">닫기</button>
+    `;
+    document.body.appendChild(lb);
+
+    careerSec.querySelectorAll(".sketch-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const imgEl = card.querySelector("img");
+        if (!imgEl || imgEl.style.display === "none") return;
+        document.getElementById("lb-img").src = card.dataset.full;
+        document.getElementById("lb-cap").textContent = card.dataset.cap;
+        lb.classList.add("on");
+      });
+    });
+    document.getElementById("lb-close").addEventListener("click", () => lb.classList.remove("on"));
+    lb.addEventListener("click", e => { if (e.target.id === "photo-lightbox") lb.classList.remove("on"); });
+  }
+
+  // 3-0. 영상(#video) 섹션: 타이틀 '포트폴리오' + 페이지 내 재생 & 크게 보기 + 로컬 쇼츠 3개
+  const videoSec = document.getElementById("video");
+  if (videoSec && PROFILE.videos && PROFILE.videos.length > 0) {
+    const vidHeading = videoSec.querySelector("h2");
+    if (vidHeading) {
+      vidHeading.innerHTML = `🎬 포트폴리오 <small style="font-weight:500;">강의 및 제작 영상</small>`;
+    }
+
+    const isLocalFile = location.protocol === "file:";
+    const vidGrid = videoSec.querySelector(".vids");
+    if (vidGrid && PROFILE.videos.length === 1) {
+      vidGrid.style.gridTemplateColumns = "minmax(0, 740px)";
+      vidGrid.style.justifyContent = "center";
+    }
+    videoSec.querySelectorAll(".vid").forEach((card, idx) => {
+      const vData = PROFILE.videos[idx];
+      const vId = vData ? ytId(vData.youtube) : "";
+      const frame = card.querySelector(".frame");
+      if (frame && vId) {
+        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vId}?rel=0&playsinline=1" title="${esc(vData.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      }
+      const pEl = card.querySelector("p");
+      if (pEl && vData) {
+        pEl.style.display = "flex";
+        pEl.style.alignItems = "center";
+        pEl.style.justifyContent = "space-between";
+        pEl.style.gap = "8px";
+        pEl.style.flexWrap = "wrap";
+        pEl.style.color = "#1D2340";
+        pEl.innerHTML = `
+          <span style="font-weight:900;color:#1D2340;">🎬 ${esc(vData.title)}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <a href="${esc(vData.youtube)}" target="_blank" rel="noopener" class="btn sub" style="min-height:34px;padding:0 12px;font-size:12.5px;background:#FFF1F2;color:#E11D48;border-color:#FECDD3;">▶ 유튜브 열기</a>
+            <button type="button" class="btn sub vid-expand-btn" style="min-height:34px;padding:0 12px;font-size:12.5px;background:#F3EDFF;color:#4A2C96;border-color:#E2D9FA;">⛶ 크게 보기</button>
+          </span>
+        `;
+        const expBtn = pEl.querySelector(".vid-expand-btn");
+        if (expBtn && vidGrid) {
+          expBtn.addEventListener("click", () => {
+            const expanded = vidGrid.dataset.expanded === "1";
+            if (!expanded) {
+              vidGrid.style.gridTemplateColumns = "1fr";
+              vidGrid.dataset.expanded = "1";
+              expBtn.textContent = "🗗 기본 크기로";
+            } else {
+              vidGrid.style.gridTemplateColumns = PROFILE.videos.length === 1 ? "minmax(0, 740px)" : "repeat(auto-fit,minmax(300px,1fr))";
+              vidGrid.dataset.expanded = "0";
+              expBtn.textContent = "⛶ 크게 보기";
+            }
+          });
+        }
+      }
+    });
+
+    if (isLocalFile) {
+      const tipBar = document.createElement("div");
+      tipBar.style.cssText = "margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.14);color:#F3EDFF;font-size:13px;text-align:center;";
+      tipBar.textContent = "💡 내 컴퓨터 폴더(file://)에서 직접 열 때는 유튜브 보안 정책으로 화면 내 재생이 제한될 수 있습니다. 깃허브·웹에 올리시면 페이지 안에서 바로 재생되며, 지금은 [▶ 유튜브 열기]로 바로 보실 수 있어요!";
+      vidGrid.insertAdjacentElement("afterend", tipBar);
+    }
+
+    // 로컬 MP4 파일 쇼츠 3개 추가 (같은 폴더에 shorts1.mp4 ~ shorts3.mp4 파일 배치)
+    const localShorts = [
+      { src: "shorts1.mp4", tag: "쇼츠 01 · AI 애니메이션", title: "귀여운 동물 캐릭터로 생동감 있게 만든 AI 애니메이션" },
+      { src: "shorts2.mp4", tag: "쇼츠 02 · 지역특산물홍보", title: "우리 고장의 우수함을 알리는 지역특산물 홍보 숏츠" },
+      { src: "shorts3.mp4", tag: "쇼츠 03 · 카페홍보", title: "분위기와 시그니처 메뉴를 담은 감성 카페 홍보 숏츠" }
+    ];
+
+    const shortsWrap = document.createElement("div");
+    shortsWrap.className = "shorts-section";
+    shortsWrap.innerHTML = `
+      <div class="shorts-head">
+        <h3>📱 강의 · 실습 쇼츠 모음</h3>
+        <span>영상을 누르면 페이지 안에서 바로 재생됩니다</span>
+      </div>
+      <div class="shorts-grid">
+        ${localShorts.map((s) => `
+          <article class="short-card">
+            <div class="short-frame">
+              <video src="${esc(s.src)}" controls playsinline preload="metadata" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"></video>
+              <div class="short-fallback">
+                <span style="font-size:32px;">🎞️</span>
+                <span>같은 폴더에 <b>${esc(s.src)}</b> 파일을 넣으면 쇼츠가 재생됩니다</span>
+              </div>
+            </div>
+            <div class="short-meta">
+              <span class="short-tag">${esc(s.tag)}</span>
+              <strong>${esc(s.title)}</strong>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    videoSec.appendChild(shortsWrap);
+
+    // 한 쇼츠를 재생할 때 다른 쇼츠는 자동 일시정지
+    const shortVideos = shortsWrap.querySelectorAll("video");
+    shortVideos.forEach(v => {
+      v.addEventListener("play", () => {
+        shortVideos.forEach(other => {
+          if (other !== v && !other.paused) other.pause();
+        });
+      });
+    });
+  }
+
+  // 3-1. 이전 버전의 출강 및 협업 문의(#inquiry) + 자주 묻는 질문(#guide) 복원
+  const attendSec = document.getElementById("attend");
+  if (attendSec) {
+    const inquirySec = document.createElement("section");
+    inquirySec.className = "blk";
+    inquirySec.id = "inquiry";
+    inquirySec.innerHTML = `
+      <h2>🤝 출강 및 협업 문의 <small>AI 디지털 문해력 강사 · 유튜브 크리에이터</small></h2>
+      <div class="card">
+        <div class="inquiry-grid">
+          <div class="inq-item">
+            <h3 class="inq-lbl">📍 출강 가능 지역</h3>
+            <div class="inq-val">세종 · 대전 · 충청권<br><span style="font-size:13.5px;font-weight:500;color:#5A5F73;">(복지관·문화센터·회관 및 타 지역 협의 가능)</span></div>
+          </div>
+          <div class="inq-item">
+            <h3 class="inq-lbl">🗓️ 수업 운영 형태</h3>
+            <div class="inq-val">원데이 특강 (1~2회)<br>정규 과정 (4~20회)<br>1:1 코칭</div>
+          </div>
+          <div class="inq-item">
+            <h3 class="inq-lbl">📑 제공 가능 자료</h3>
+            <div class="inq-val">맞춤형 강의계획서<br>수강생 실습 교재<br><span style="font-size:13.5px;font-weight:500;color:#5A5F73;">(기관 특성과 연령대에 맞춰 구성)</span></div>
+          </div>
+        </div>
+
+        <form class="inq-form-box" id="inq-form" novalidate>
+          <h3 class="inq-form-title">📝 온라인 출강 · 협업 문의 작성 <span style="font-size:13.5px;font-weight:500;color:#5A5F73;">(24시간 내 회신 · bonanzannk@gmail.com)</span></h3>
+          <div class="inq-form-grid">
+            <div class="inq-f">
+              <label for="inq-name">이름(직책)<span class="req">*</span></label>
+              <input id="inq-name" type="text" placeholder="예) 김미영 담당자">
+            </div>
+            <div class="inq-f">
+              <label for="inq-org">기관명<span class="req">*</span></label>
+              <input id="inq-org" type="text" placeholder="예) 세종시OO복지관">
+            </div>
+          </div>
+          <div class="inq-form-grid">
+            <div class="inq-f">
+              <label for="inq-phone">연락처<span class="req">*</span></label>
+              <input id="inq-phone" type="tel" placeholder="예) 010-1234-5678">
+            </div>
+            <div class="inq-f">
+              <label for="inq-email">이메일<span class="req">*</span></label>
+              <input id="inq-email" type="email" placeholder="예) example@org.kr">
+            </div>
+          </div>
+          <div class="inq-f" style="margin-bottom:12px;">
+            <label for="inq-cat">문의 카테고리<span class="req">*</span></label>
+            <select id="inq-cat">
+              <option value="디지털 문해 · AI 활용">디지털 문해 · AI 활용</option>
+              <option value="AI 포토자서전 제작">AI 포토자서전 제작</option>
+              <option value="쉽게 배우는 유튜브 제작">쉽게 배우는 유튜브 제작</option>
+              <option value="기타문의">기타문의</option>
+            </select>
+          </div>
+          <div class="inq-f">
+            <label for="inq-content">문의내용<span class="req">*</span></label>
+            <textarea id="inq-content" placeholder="희망하시는 교육 일정, 대상 인원, 회차 또는 협업 내용을 자유롭게 적어주세요."></textarea>
+          </div>
+          <div class="inq-form-actions">
+            <button type="submit" class="btn main" style="min-height:46px;font-size:15.5px;">✉️ 문의 내용 보내기</button>
+            <button type="button" class="btn sub" id="inq-copy-all" style="min-height:46px;font-size:14.5px;background:#FAF8FF;">📄 작성 내용 복사</button>
+            <span class="inq-form-msg" id="inq-form-msg" role="status"></span>
+          </div>
+        </form>
+      </div>
+    `;
+    attendSec.insertAdjacentElement("beforebegin", inquirySec);
+
+    const faqSec = document.createElement("section");
+    faqSec.className = "blk";
+    faqSec.id = "guide";
+    faqSec.innerHTML = `
+      <h2>💬 자주 묻는 질문 <small>수강생 및 기관 담당자 안내</small></h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Q. 스마트폰 기종이 아이폰이어도 수업을 들을 수 있나요?</summary>
+          <div class="faq-ans">네, 가능합니다! 갤럭시(안드로이드)와 아이폰 모두 화면 구성과 버튼 위치가 다른 부분을 수업 중에 개별적으로 짚어드리며 기초부터 차근차근 안내해 드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 유료 AI 프로그램을 따로 결제해야 하나요?</summary>
+          <div class="faq-ans">아니요, 별도 결제 없이 <strong>무료 버전</strong>만으로도 충분히 멋진 AI 포토자서전과 유튜브·숏츠 영상을 만드실 수 있도록 실습 과정을 구성했습니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 기관 담당자인데 강의계획서나 강사 프로필 자료를 받아볼 수 있을까요?</summary>
+          <div class="faq-ans">위 이메일(<strong>bonanzannk@gmail.com</strong>)로 기관명과 희망하시는 교육 주제·일정을 보내주시면 맞춤 강의계획서와 상세 이력서를 빠르게 회신해 드립니다.</div>
+        </details>
+      </div>
+    `;
+    attendSec.insertAdjacentElement("beforebegin", faqSec);
+
+    // 협업 문의 입력 폼 전송 및 복사 처리
+    const inqForm = document.getElementById("inq-form");
+    const inqMsg = document.getElementById("inq-form-msg");
+    const inqCopyAllBtn = document.getElementById("inq-copy-all");
+
+    const buildInquiryData = () => {
+      const name = document.getElementById("inq-name").value.trim();
+      const org = document.getElementById("inq-org").value.trim();
+      const phone = document.getElementById("inq-phone").value.trim();
+      const email = document.getElementById("inq-email").value.trim();
+      const cat = document.getElementById("inq-cat").value;
+      const content = document.getElementById("inq-content").value.trim();
+      return { name, org, phone, email, cat, content };
+    };
+
+    const setInqMsg = (text, kind) => {
+      if (!inqMsg) return;
+      inqMsg.textContent = text;
+      inqMsg.className = "inq-form-msg " + (kind || "");
+    };
+
+    if (inqForm) {
+      const INQUIRY_SCRIPT_URL = PROFILE.attendance.url || "";
+
+      inqForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const d = buildInquiryData();
+        if (!d.name) return setInqMsg("이름(직책)을 입력해 주세요.", "err");
+        if (!d.org) return setInqMsg("기관명을 입력해 주세요.", "err");
+        if (!d.phone) return setInqMsg("연락처를 입력해 주세요.", "err");
+        if (!d.email) return setInqMsg("이메일을 입력해 주세요.", "err");
+        if (!d.content) return setInqMsg("문의내용을 작성해 주세요.", "err");
+
+        const submitBtn = inqForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        setInqMsg("문의 내용을 접수하는 중입니다…");
+
+        if (INQUIRY_SCRIPT_URL) {
+          try {
+            await fetch(INQUIRY_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                type: "inquiry",
+                name: d.name,
+                org: d.org,
+                phone: d.phone,
+                email: d.email,
+                category: d.cat,
+                content: d.content,
+                sentAt: new Date().toISOString()
+              })
+            });
+            setInqMsg("✅ 문의가 정상 접수되었습니다! 확인 후 빠르게 연락드리겠습니다.", "ok");
+            inqForm.reset();
+            if (submitBtn) submitBtn.disabled = false;
+            return;
+          } catch (err) {
+            // 네트워크 오류 시 메일 작성으로 안내
+          }
+        }
+
+        if (submitBtn) submitBtn.disabled = false;
+        const subject = `[출강·협업문의] [${d.cat}] ${d.org} - ${d.name}`;
+        const body = [
+          `■ 이름(직책): ${d.name}`,
+          `■ 기관명: ${d.org}`,
+          `■ 연락처: ${d.phone}`,
+          `■ 이메일: ${d.email}`,
+          `■ 문의 카테고리: ${d.cat}`,
+          ``,
+          `■ 문의내용:`,
+          d.content
+        ].join("\n");
+
+        setInqMsg("✅ 메일 작성 창을 엽니다. 전송 버튼을 눌러 완료해 주세요!", "ok");
+        location.href = `mailto:bonanzannk@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+
+    if (inqCopyAllBtn) {
+      inqCopyAllBtn.addEventListener("click", () => {
+        const d = buildInquiryData();
+        const formatted = [
+          `[출강 · 협업 문의]`,
+          `· 이름(직책): ${d.name || "(미입력)"}`,
+          `· 기관명: ${d.org || "(미입력)"}`,
+          `· 연락처: ${d.phone || "(미입력)"}`,
+          `· 이메일: ${d.email || "(미입력)"}`,
+          `· 문의 카테고리: ${d.cat}`,
+          `· 문의내용:\n${d.content || "(미입력)"}`
+        ].join("\n");
+
+        const ta = document.createElement("textarea");
+        ta.value = formatted;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          setInqMsg("📋 작성하신 문의 내용이 클립보드에 복사되었습니다!", "ok");
+        } catch (err) {
+          setInqMsg("복사에 실패했습니다. 내용을 직접 선택해 복사해 주세요.", "err");
+        }
+        document.body.removeChild(ta);
+      });
+    }
+  }
+
+  // 4. 챕터별 배경색 적용 (흰색 <-> 찐보라색 #5B34B5 교차)
+  const chapters = document.querySelectorAll("#app > header.hero, #app > section.blk");
+  chapters.forEach((el, idx) => {
+    const isPurple = idx % 2 === 1;
+    const purpleColor = "#5B34B5";
+    el.style.backgroundColor = isPurple ? purpleColor : "#FFFFFF";
+    el.style.boxShadow = `0 0 0 100vmax ${isPurple ? purpleColor : "#FFFFFF"}`;
+    el.style.clipPath = "inset(0 -100vmax)";
+    if (isPurple) {
+      el.style.color = "#FFFFFF";
+      el.querySelectorAll("h2, h2 small").forEach(h => h.style.color = "#FFFFFF");
+      el.querySelectorAll(".card, .field-card, .faq-item").forEach(c => c.style.color = "var(--ink)");
+    }
+  });
+
+  // 5. 맨 아래 푸터(카피라이트)에 주요 활동 및 교육 방향 요약 텍스트 추가
+  const footEl = document.getElementById("foot");
+  if (footEl) {
+    footEl.style.lineHeight = "1.8";
+    footEl.innerHTML = `
+      <div style="max-width:680px;margin:0 auto 12px;padding:0 18px;color:#5A5F73;font-size:13.5px;">
+        세종·대전·충청권 복지관·문화센터·회관 출강 | AI 디지털 문해력 강사 · 유튜브 크리에이터<br>
+        스마트폰 기초부터 생성형 AI, AI 포토자서전, 유튜브 제작까지 누구나 주인공이 되는 디지털 교육을 함께합니다.
+      </div>
+      <div style="font-weight:700;color:#8A8FA3;">© ${new Date().getFullYear()} ${esc(PROFILE.name)} · ${esc(PROFILE.role)}</div>
+    `;
+  }
+}
+
+// =========================================================================
+// 🔒 여기부터는 바꾸지 마세요
+// =========================================================================
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.documentElement.style.setProperty("--accent", PROFILE.color || "#F26B2A");
+document.title = `${PROFILE.name} · ${PROFILE.role}`;
+
+function ytId(v){
+  v = String(v || "").trim();
+  const m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  if (m) return m[1];
+  return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : "";
+}
+
+const hasVid = PROFILE.videos.length > 0, hasMusic = PROFILE.music.length > 0, hasFb = !!(PROFILE.flipbook && PROFILE.flipbook.url);
+$("nav").innerHTML = `<span class="brand">${esc(PROFILE.name)}</span>
+  <a class="lk" href="#about">소개</a>
+  ${hasVid ? '<a class="lk" href="#video">영상</a>' : ''}
+  ${hasMusic ? '<a class="lk" href="#music">음악</a>' : ''}
+  ${hasFb ? '<a class="lk" href="#book">교재</a>' : ''}
+  <a class="lk att" href="#attend">✍️ 출석</a>`;
+
+const app = $("app");
+app.innerHTML = `
+<header class="hero">
+  <div class="avatar">${PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)} 사진">` : esc(PROFILE.emoji)}</div>
+  <div>
+    <div class="role">${esc(PROFILE.role)}</div>
+    <h1>${esc(PROFILE.name)}</h1>
+    <p class="tag">${esc(PROFILE.tagline)}</p>
+    <div class="chips">${PROFILE.tags.map(t => `<span class="chip"># ${esc(t)}</span>`).join("")}</div>
+    <div class="cta"><a class="btn main" href="#attend">✍️ 오늘 출석하기</a>${hasFb ? '<a class="btn sub" href="#book">📚 교재 보기</a>' : ''}</div>
+    ${PROFILE.contact ? `<p class="tag" style="font-size:14.5px;margin-top:14px">${esc(PROFILE.contact)}</p>` : ''}
+  </div>
+</header>
+
+<section class="blk" id="about">
+  <h2>🙋 소개</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="font-size:17px;font-weight:900;margin-bottom:12px">경력·활동</h3>
+      <ul class="career">${PROFILE.career.map(c => `<li><b>${esc(c.year)}</b><span>${esc(c.text)}</span></li>`).join("")}</ul></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:14px"><h3 style="font-size:17px;font-weight:900">강의 분야</h3>
+      ${PROFILE.fields.map(f => `<div class="field"><span class="ic">${esc(f.icon)}</span><div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div></div>`).join("")}</div>
+  </div>
+</section>
+
+${hasVid ? `<section class="blk" id="video"><h2>🎬 영상</h2><div class="vids">${PROFILE.videos.map(v => {
+  const id = ytId(v.youtube);
+  return `<div class="vid"><div class="frame">${id ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>` : ''}</div><p>${esc(v.title)}${id ? '' : ' · 영상 주소를 확인해 주세요'}</p></div>`;
+}).join("")}</div></section>` : ''}
+
+${hasMusic ? `<section class="blk" id="music"><h2>🎵 음악 <small>수업에서 함께 듣는 음악</small></h2>
+  <div class="card player">
+    <div class="now"><button class="play" id="m-play" type="button" aria-label="재생">▶</button><div><div class="t" id="m-title"></div><div class="s" id="m-by"></div></div></div>
+    <div class="bar" id="m-bar"><i id="m-prog"></i></div>
+    ${PROFILE.music.length > 1 ? `<ul class="tracks">${PROFILE.music.map((m, i) => `<li><button type="button" data-i="${i}">🎵 ${esc(m.title)}</button></li>`).join("")}</ul>` : ''}
+    <p class="empty" id="m-err" style="display:none">음악 파일을 찾지 못했어요. 같은 폴더에 파일이 있는지, 이름이 맞는지 확인해 주세요.</p>
+  </div></section>` : ''}
+
+${hasFb ? `<section class="blk" id="book"><h2>📚 교재</h2>
+  <iframe class="fb" src="${esc(PROFILE.flipbook.url)}" title="교재" loading="lazy"></iframe>
+  <div class="fb-bar"><span>가장자리를 누르거나 밀어서 넘겨 보세요</span><a class="btn sub" href="${esc(PROFILE.flipbook.url)}" target="_blank" rel="noopener">⛶ 새 창으로 크게 보기</a></div></section>` : ''}
+
+<section class="blk" id="attend">
+  <h2>✍️ 출석 체크</h2>
+  <div class="card att-card">
+    <div id="att-form">
+      ${PROFILE.attendance.url ? '' : '<p class="practice">연습 모드예요. 출석부(구글 시트) 주소를 넣기 전이라 서명이 저장되지 않아요.</p>'}
+      <div class="form">
+        <div class="f"><label for="a-session">수업</label><select id="a-session">${PROFILE.attendance.sessions.map(s => `<option>${esc(s)}</option>`).join("")}</select></div>
+        <div class="f"><label for="a-name">이름</label><input id="a-name" autocomplete="name" placeholder="이름을 써 주세요"></div>
+        ${PROFILE.attendance.askOrg ? '<div class="f"><label for="a-org">소속 (선택)</label><input id="a-org" placeholder="예) 햇살복지관"></div>' : ''}
+        ${PROFILE.attendance.useCode ? '<div class="f"><label for="a-code">출석 코드</label><input id="a-code" inputmode="numeric" placeholder="강사님이 알려 준 코드"></div>' : ''}
+      </div>
+      <div class="sig-wrap">
+        <div class="sig-head"><label>서명</label><button type="button" id="sig-clear">↺ 다시 쓰기</button></div>
+        <canvas class="sig" id="sig" aria-label="서명 칸"></canvas>
+      </div>
+      <label class="agree"><input type="checkbox" id="a-agree"><span>출석 확인을 위해 이름·소속·서명을 강사의 출석부(구글 시트)에 저장하는 것에 동의해요. 출석 확인 외에는 쓰지 않아요.</span></label>
+      <div class="att-actions">
+        <button class="btn main" id="a-send" type="button">출석 완료하기</button>
+        <button class="btn sub" id="a-qr" type="button">📱 출석 QR 크게 보기</button>
+        <span class="att-msg" id="a-msg" role="status"></span>
+      </div>
+    </div>
+    <div class="done" id="att-done"><div class="big">✅</div><h3 id="done-title">출석 완료!</h3><p class="tag" id="done-sub" style="color:var(--muted)"></p>
+      <button class="btn sub" id="a-again" type="button" style="margin-top:14px">다른 사람 출석하기</button></div>
+  </div>
+</section>`;
+$("foot").textContent = `© ${new Date().getFullYear()} ${PROFILE.name} · ${PROFILE.role}`;
+
+// ── music ──
+if (hasMusic) {
+  const audio = new Audio(); audio.preload = "none";
+  let cur = 0;
+  const btn = $("m-play");
+  function load(i){
+    cur = i; audio.src = PROFILE.music[i].src;
+    $("m-title").textContent = PROFILE.music[i].title;
+    $("m-by").textContent = PROFILE.music[i].by || "";
+    document.querySelectorAll(".tracks button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    $("m-err").style.display = "none";
+  }
+  load(0);
+  btn.addEventListener("click", () => { if (audio.paused) audio.play().catch(() => { $("m-err").style.display = "block"; }); else audio.pause(); });
+  audio.addEventListener("play", () => { btn.textContent = "❚❚"; btn.setAttribute("aria-label", "일시 정지"); });
+  audio.addEventListener("pause", () => { btn.textContent = "▶"; btn.setAttribute("aria-label", "재생"); });
+  audio.addEventListener("error", () => { $("m-err").style.display = "block"; btn.textContent = "▶"; });
+  audio.addEventListener("timeupdate", () => { if (audio.duration) $("m-prog").style.width = (audio.currentTime / audio.duration * 100) + "%"; });
+  audio.addEventListener("ended", () => { if (cur + 1 < PROFILE.music.length) { load(cur + 1); audio.play().catch(() => {}); } });
+  $("m-bar").addEventListener("click", e => { if (!audio.duration) return; const r = e.currentTarget.getBoundingClientRect(); audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; });
+  document.querySelectorAll(".tracks button").forEach(b => b.addEventListener("click", () => { load(+b.dataset.i); audio.play().catch(() => { $("m-err").style.display = "block"; }); }));
+}
+
+// ── signature pad ──
+const cv = $("sig"), ctx = cv.getContext("2d");
+let drawing = false, inked = false, last = null;
+function sizeCanvas(){
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const keep = inked ? cv.toDataURL() : null;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1D2340";
+  if (keep) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = keep; }
+}
+function pos(e){ const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+cv.addEventListener("pointerdown", e => { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x, last.y, 1.2, 0, Math.PI * 2); ctx.fillStyle = "#1D2340"; ctx.fill(); inked = true; });
+cv.addEventListener("pointermove", e => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; inked = true; });
+["pointerup", "pointercancel", "pointerleave"].forEach(t => cv.addEventListener(t, () => { drawing = false; }));
+$("sig-clear").addEventListener("click", () => { ctx.clearRect(0, 0, cv.width, cv.height); inked = false; });
+window.addEventListener("resize", sizeCanvas);
+sizeCanvas();
+
+function sigData(){
+  const out = document.createElement("canvas"); out.width = 420; out.height = 168;
+  const o = out.getContext("2d"); o.fillStyle = "#ffffff"; o.fillRect(0, 0, out.width, out.height);
+  o.drawImage(cv, 0, 0, out.width, out.height);
+  return out.toDataURL("image/png");
+}
+
+// ── attendance send ──
+function msg(t, kind){ const m = $("a-msg"); m.textContent = t; m.className = "att-msg " + (kind || ""); }
+async function send(){
+  const name = $("a-name").value.trim();
+  if (!name) return msg("이름을 써 주세요", "err");
+  if (PROFILE.attendance.useCode && !$("a-code").value.trim()) return msg("출석 코드를 써 주세요", "err");
+  if (!inked) return msg("서명 칸에 서명해 주세요", "err");
+  if (!$("a-agree").checked) return msg("동의에 체크해 주세요", "err");
+  const data = {
+    session: $("a-session").value, name,
+    org: PROFILE.attendance.askOrg ? $("a-org").value.trim() : "",
+    code: PROFILE.attendance.useCode ? $("a-code").value.trim() : "",
+    signature: sigData(), sentAt: new Date().toISOString()
+  };
+  const b = $("a-send"); b.disabled = true; msg("보내는 중…");
+  let ok = true, codeOk = true, note = "";
+  if (PROFILE.attendance.url) {
+    try {
+      const r = await fetch(PROFILE.attendance.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+      const j = await r.json(); ok = !!j.ok; codeOk = j.codeOk !== false;
+    } catch (e) {
+      try { await fetch(PROFILE.attendance.url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }); note = "출석부에 보냈어요."; }
+      catch (e2) { ok = false; }
+    }
+  } else { note = "연습 모드라 저장되지는 않았어요."; }
+  b.disabled = false;
+  if (!ok) return msg("보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", "err");
+  if (!codeOk) return msg("출석 코드가 맞지 않아요. 강사님께 다시 확인해 주세요.", "err");
+  const t = new Date();
+  $("done-title").textContent = `${name}님, 출석 완료!`;
+  $("done-sub").textContent = `${data.session} · ${t.getHours()}시 ${String(t.getMinutes()).padStart(2, "0")}분 ${note}`;
+  $("att-form").style.display = "none"; $("att-done").style.display = "block"; msg("");
+  try { localStorage.setItem("att-" + data.session, name); } catch (e) {}
+}
+$("a-send").addEventListener("click", send);
+$("a-again").addEventListener("click", () => {
+  $("att-done").style.display = "none"; $("att-form").style.display = "block";
+  $("a-name").value = ""; if ($("a-org")) $("a-org").value = ""; if ($("a-code")) $("a-code").value = "";
+  $("a-agree").checked = false; ctx.clearRect(0, 0, cv.width, cv.height); inked = false; sizeCanvas();
+});
+
+// ── QR overlay ──
+function loadScript(src){ return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+$("a-qr").addEventListener("click", async () => {
+  const url = location.href.split("#")[0] + "#attend";
+  $("qr-title").textContent = `${$("a-session").value} 출석 체크`;
+  $("qr-box").innerHTML = "";
+  $("qr-ov").classList.add("on");
+  try {
+    if (!window.QRCode) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
+    new QRCode($("qr-box"), { text: url, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.M });
+  } catch (e) { $("qr-box").textContent = url; }
+  $("qr-sub").textContent = location.protocol.startsWith("http") ? "휴대폰 카메라로 찍고 서명해 주세요" : "배포한 주소에서 열면 수강생이 찍을 수 있는 QR이 돼요";
+});
+$("qr-close").addEventListener("click", () => $("qr-ov").classList.remove("on"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("qr-ov").classList.remove("on"); });
+
+try { extras(); } catch (e) { console.error(e); }
+</script>
+</body>
+</html>
