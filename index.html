@@ -722,10 +722,12 @@ function extras() {
       background: #141726;
       overflow: hidden;
     }
-    .short-frame video {
+    .short-frame video,
+    .short-frame iframe {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border: 0;
       display: block;
     }
     .short-fallback {
@@ -959,6 +961,15 @@ function extras() {
     #attend #att-form > div:first-child {
       margin-bottom: 2px !important;
     }
+    #attend .form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      #attend .form {
+        grid-template-columns: 1fr;
+      }
+    }
     #attend .sig-wrap {
       gap: 10px;
       margin-top: 2px;
@@ -1189,7 +1200,7 @@ function extras() {
     lb.addEventListener("click", e => { if (e.target.id === "photo-lightbox") lb.classList.remove("on"); });
   }
 
-  // 3-0. 영상(#video) 섹션: 타이틀 '포트폴리오' + 페이지 내 재생 & 크게 보기 + 로컬 쇼츠 3개
+  // 3-0. 영상(#video) 섹션: 타이틀 '포트폴리오' + 페이지 내 재생 + 로컬/유튜브 쇼츠 3개
   const videoSec = document.getElementById("video");
   if (videoSec && PROFILE.videos && PROFILE.videos.length > 0) {
     const vidHeading = videoSec.querySelector("h2");
@@ -1197,7 +1208,6 @@ function extras() {
       vidHeading.innerHTML = `🎬 포트폴리오 <small style="font-weight:500;">강의 및 제작 영상</small>`;
     }
 
-    const isLocalFile = location.protocol === "file:";
     const vidGrid = videoSec.querySelector(".vids");
     if (vidGrid && PROFILE.videos.length === 1) {
       vidGrid.style.gridTemplateColumns = "minmax(0, 740px)";
@@ -1212,49 +1222,16 @@ function extras() {
       }
       const pEl = card.querySelector("p");
       if (pEl && vData) {
-        pEl.style.display = "flex";
-        pEl.style.alignItems = "center";
-        pEl.style.justifyContent = "space-between";
-        pEl.style.gap = "8px";
-        pEl.style.flexWrap = "wrap";
         pEl.style.color = "#1D2340";
-        pEl.innerHTML = `
-          <span style="font-weight:900;color:#1D2340;">🎬 ${esc(vData.title)}</span>
-          <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <a href="${esc(vData.youtube)}" target="_blank" rel="noopener" class="btn sub" style="min-height:34px;padding:0 12px;font-size:12.5px;background:#FFF1F2;color:#E11D48;border-color:#FECDD3;">▶ 유튜브 열기</a>
-            <button type="button" class="btn sub vid-expand-btn" style="min-height:34px;padding:0 12px;font-size:12.5px;background:#F3EDFF;color:#4A2C96;border-color:#E2D9FA;">⛶ 크게 보기</button>
-          </span>
-        `;
-        const expBtn = pEl.querySelector(".vid-expand-btn");
-        if (expBtn && vidGrid) {
-          expBtn.addEventListener("click", () => {
-            const expanded = vidGrid.dataset.expanded === "1";
-            if (!expanded) {
-              vidGrid.style.gridTemplateColumns = "1fr";
-              vidGrid.dataset.expanded = "1";
-              expBtn.textContent = "🗗 기본 크기로";
-            } else {
-              vidGrid.style.gridTemplateColumns = PROFILE.videos.length === 1 ? "minmax(0, 740px)" : "repeat(auto-fit,minmax(300px,1fr))";
-              vidGrid.dataset.expanded = "0";
-              expBtn.textContent = "⛶ 크게 보기";
-            }
-          });
-        }
+        pEl.innerHTML = `<span style="font-weight:900;color:#1D2340;">🎬 ${esc(vData.title)}</span>`;
       }
     });
 
-    if (isLocalFile) {
-      const tipBar = document.createElement("div");
-      tipBar.style.cssText = "margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.14);color:#F3EDFF;font-size:13px;text-align:center;";
-      tipBar.textContent = "💡 내 컴퓨터 폴더(file://)에서 직접 열 때는 유튜브 보안 정책으로 화면 내 재생이 제한될 수 있습니다. 깃허브·웹에 올리시면 페이지 안에서 바로 재생되며, 지금은 [▶ 유튜브 열기]로 바로 보실 수 있어요!";
-      vidGrid.insertAdjacentElement("afterend", tipBar);
-    }
-
-    // 로컬 MP4 파일 쇼츠 3개 추가 (같은 폴더에 shorts1.mp4 ~ shorts3.mp4 파일 배치)
+    // 쇼츠 3개: 1번은 로컬 MP4 파일, 2·3번은 유튜브 링크를 넣으면 바로 재생됩니다!
     const localShorts = [
       { src: "shorts1.mp4", tag: "쇼츠 01 · AI 애니메이션", title: "귀여운 동물 캐릭터로 생동감 있게 만든 AI 애니메이션" },
-      { src: "shorts2.mp4", tag: "쇼츠 02 · 지역특산물홍보", title: "우리 고장의 우수함을 알리는 지역특산물 홍보 숏츠" },
-      { src: "shorts3.mp4", tag: "쇼츠 03 · 카페홍보", title: "분위기와 시그니처 메뉴를 담은 감성 카페 홍보 숏츠" }
+      { youtube: "https://www.youtube.com/shorts/VgN_ThpNb8U", tag: "쇼츠 02 · 지역특산물홍보", title: "우리 고장의 우수함을 알리는 지역특산물 홍보 숏츠" },
+      { youtube: "https://www.youtube.com/shorts/pfV1nLDtWiw", tag: "쇼츠 03 · 카페홍보", title: "분위기와 시그니처 메뉴를 담은 감성 카페 홍보 숏츠" }
     ];
 
     const shortsWrap = document.createElement("div");
@@ -1262,24 +1239,39 @@ function extras() {
     shortsWrap.innerHTML = `
       <div class="shorts-head">
         <h3>📱 강의 · 실습 쇼츠 모음</h3>
-        <span>영상을 누르면 페이지 안에서 바로 재생됩니다</span>
       </div>
       <div class="shorts-grid">
-        ${localShorts.map((s) => `
-          <article class="short-card">
-            <div class="short-frame">
+        ${localShorts.map((s) => {
+          const sYtId = s.youtube ? ytId(s.youtube) : "";
+          let mediaHtml = "";
+          if (sYtId) {
+            mediaHtml = `<iframe src="https://www.youtube-nocookie.com/embed/${sYtId}?rel=0&playsinline=1" title="${esc(s.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+          } else if (s.src) {
+            mediaHtml = `
               <video src="${esc(s.src)}" controls playsinline preload="metadata" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"></video>
               <div class="short-fallback">
                 <span style="font-size:32px;">🎞️</span>
                 <span>같은 폴더에 <b>${esc(s.src)}</b> 파일을 넣으면 쇼츠가 재생됩니다</span>
               </div>
-            </div>
-            <div class="short-meta">
-              <span class="short-tag">${esc(s.tag)}</span>
-              <strong>${esc(s.title)}</strong>
-            </div>
-          </article>
-        `).join("")}
+            `;
+          } else {
+            mediaHtml = `
+              <div class="short-fallback" style="display:flex;">
+                <span style="font-size:32px;">🔗</span>
+                <span>유튜브 쇼츠 링크를 연결하면<br>이곳에서 바로 재생됩니다</span>
+              </div>
+            `;
+          }
+          return `
+            <article class="short-card">
+              <div class="short-frame">${mediaHtml}</div>
+              <div class="short-meta">
+                <span class="short-tag">${esc(s.tag)}</span>
+                <strong>${esc(s.title)}</strong>
+              </div>
+            </article>
+          `;
+        }).join("")}
       </div>
     `;
 
